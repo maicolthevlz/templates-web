@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filo Negro Barbería</title>
+<meta name="description" content="Barbería de autor en Chapinero, Bogotá. Cortes de precisión, navaja clásica y barba esculpida, con cita previa.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230B0A09'/%3E%3Cpath d='M3 18L19 4l2 3-14 14z' fill='none' stroke='%23E02A1F' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Filo Negro Barbería"><meta property="og:description" content="Cortes de precisión, navaja clásica y barba esculpida en Chapinero, Bogotá. Reserva tu silla en línea.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Filo Negro Barbería","description":"Barbería de autor: cortes de precisión, navaja clásica y barba esculpida.","address":{"@type":"PostalAddress","streetAddress":"Calle 63 con carrera 7","addressLocality":"Bogotá","addressRegion":"Chapinero","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"20:00"}],"priceRange":"$$"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Mundo: cuarto oscuro, acero y un solo rojo. Diagonales como cortes de navaja.
+   Layout: texto a un lado y objeto 3D al otro; secciones con borde inclinado; reservas como paso a paso. */
+:root{
+  --ink:#0B0A09;
+  --coal:#15130F;
+  --bone:#EDE6DA;
+  --ash:#ACA69B;
+  --red:#E02A1F;
+  --steel:#AEB7BC;
+  --line:rgba(237,230,218,.15);
+  --display:'Big Shoulders Display','Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --gut:clamp(20px,4.2vw,68px);
+  --cut:clamp(28px,5vw,84px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:10px 16px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.d{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+
+/* Capas cinematográficas */
+.ground{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(60% 60% at 74% 40%,#2a0f0c 0%,rgba(42,15,12,0) 65%),
+  radial-gradient(50% 50% at 10% 90%,#12181b 0%,rgba(18,24,27,0) 70%),var(--ink)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.grain{position:fixed;inset:-50%;z-index:5;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.bars i{position:fixed;left:0;right:0;height:50.5vh;background:#000;z-index:90;pointer-events:none}
+.bars i:first-child{top:0}.bars i:last-child{bottom:0}
+.no-intro .bars{display:none}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:80}
+.fallback{position:fixed;inset:0;z-index:1;display:none;align-items:center;justify-content:center;pointer-events:none;font-family:var(--display);font-weight:900;font-size:min(40vw,34vh);color:rgba(224,42,31,.12);text-transform:uppercase}
+.no-gl .fallback{display:flex}
+.no-gl #gl{display:none}
+
+main,footer,.nav{position:relative;z-index:6}
+
+/* Nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gut);transition:background .4s var(--ease)}
+.nav.solid{background:rgba(11,10,9,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{font-family:var(--display);font-weight:900;font-size:1.7rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:1}
+.logo svg{width:26px;height:26px;color:var(--red)}
+.nav ul{display:flex;gap:clamp(16px,2.6vw,40px)}
+.nl{font-size:.92rem;text-decoration:none;position:relative;padding:6px 0;letter-spacing:.02em}
+.nl::after,.link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nl:hover::after,.link:hover::after{transform:scaleX(1)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.bagbtn{display:inline-flex;align-items:center;gap:8px;padding:0 16px;min-height:44px;border:1px solid var(--line);font-size:.92rem;transition:background .25s var(--ease),border-color .25s,transform .15s var(--ease)}
+.bagbtn:hover{background:rgba(237,230,218,.08);border-color:rgba(237,230,218,.4)}
+.bagbtn:active{transform:scale(.97)}
+.count{min-width:22px;height:22px;background:var(--red);color:#fff;font-size:.78rem;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.count.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.4)}}
+@media (max-width:900px){.nav ul{display:none}}
+@media (max-width:560px){.nav-r .btn{display:none}.logo{font-size:1.3rem;white-space:nowrap;letter-spacing:.04em}.logo svg{width:22px;height:22px}.nav-r{gap:8px}.nav{gap:10px}.nav{padding:14px var(--gut)}}
+.svc-grid>*,.book-grid>*,.steps,fieldset{min-width:0}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;position:relative;overflow:hidden;transition:transform .18s var(--ease),color .3s,background .3s,border-color .3s;will-change:transform;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red::before{content:"";position:absolute;inset:0;background:var(--bone);transform:translateX(-101%) skewX(-18deg);transition:transform .5s var(--ease)}
+.btn-red:hover::before{transform:translateX(0) skewX(-18deg)}
+.btn-red span{position:relative;z-index:1;transition:color .3s}
+.btn-red:hover span{color:var(--ink)}
+.btn-line{border:1px solid var(--line);clip-path:none}
+.btn-line:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn-sm{min-height:44px;padding:0 20px;font-size:1rem}
+.link{position:relative;text-decoration:none;font-weight:500;padding:8px 0;display:inline-block}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 36px}
+.h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4.2rem,15.5vw,15.5rem);line-height:.82;letter-spacing:-.005em;margin-bottom:26px}
+.ln{display:block;overflow:hidden;padding:.04em 0 .02em}
+.ln>span{display:block;transform-origin:left bottom}
+.h1 .r{color:var(--red)}
+.hero-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
+.lede{font-size:clamp(1.02rem,1.4vw,1.22rem);max-width:30rem;color:#cfc8bc}
+.cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:12px 36px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.facts dt{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em}
+.facts dd{color:var(--ash);font-size:.9rem}
+@media (max-width:760px){
+  .hero{padding-top:96px}
+  .h1{font-size:clamp(3.6rem,19vw,6rem)}
+  .facts{grid-template-columns:1fr;gap:6px}
+  .facts div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .facts div:last-child{display:none}
+}
+
+/* Manifiesto */
+.manifest{min-height:120svh;display:flex;align-items:center;padding:18vh 0}
+.big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6.4vw,6.4rem);line-height:.96;max-width:14em}
+.big .w{opacity:.18;display:inline-block;margin-right:.22em;transition:color .3s}
+.big .w.hot{color:var(--red)}
+@media (max-width:900px){.manifest{align-items:flex-end;padding-top:52vh}}
+
+/* Servicios */
+.svc{min-height:100svh;padding:110px 0 50px;display:flex;align-items:center}
+.svc-grid{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(260px,340px) 1fr minmax(320px,400px);gap:clamp(16px,3vw,52px);align-items:center}
+.h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,5.2vw,5.2rem);line-height:.88}
+.svc-list .h2{margin-bottom:22px}
+.s-item{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:15px 0;border-top:1px solid var(--line);color:var(--ash);transition:color .25s var(--ease),padding .4s var(--ease)}
+.s-item:last-child{border-bottom:1px solid var(--line)}
+.s-item .t{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em}
+.s-item .p{font-size:.9rem;font-variant-numeric:tabular-nums}
+.s-item:hover{color:var(--bone)}
+.s-item[aria-pressed="true"]{color:var(--bone);padding-left:16px;border-top-color:var(--red);background:linear-gradient(90deg,rgba(224,42,31,.16),rgba(224,42,31,0) 70%)}
+.svc-stage{align-self:stretch;min-height:60vh;position:relative;touch-action:pan-y;cursor:grab}
+.svc-panel{padding:clamp(20px,2vw,30px);border:1px solid var(--line);background:rgba(11,10,9,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.svc-panel h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:.95;margin-bottom:8px}
+.svc-panel p{color:#cfc8bc;margin-bottom:14px}
+.inc{display:grid;gap:6px;margin-bottom:18px;font-size:.93rem}
+.inc li{padding-left:18px;position:relative}
+.inc li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:2px;background:var(--red)}
+.meta{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;padding-top:14px;border-top:1px solid var(--line)}
+.meta .pr{font-family:var(--display);font-weight:800;font-size:2.2rem;font-variant-numeric:tabular-nums}
+.meta .du{color:var(--ash)}
+@media (max-width:1100px){.svc-grid{grid-template-columns:minmax(200px,250px) 1fr minmax(300px,360px)}}
+@media (max-width:900px){
+  .svc{display:block;padding-top:84px}
+  .svc-grid{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .svc-list{order:1}.svc-list .h2{font-size:2.2rem;margin-bottom:10px}
+  .svc-list ul{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .s-item{flex:0 0 auto;border:1px solid var(--line)!important;padding:8px 16px!important;box-shadow:none!important;width:auto}
+  .s-item .p{display:none}.s-item .t{font-size:1.2rem}
+  .s-item[aria-pressed="true"]{background:var(--red);border-color:var(--red)!important}
+  .svc-stage{order:2;min-height:34svh}
+  .svc-panel{order:3;padding:16px}
+  .svc-panel p,.inc{display:none}
+  .svc-panel h3{font-size:1.9rem}
+}
+
+/* Secciones opacas con corte diagonal */
+.pane{position:relative;z-index:7;background:var(--ink)}
+.cutTop{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);margin-top:calc(var(--cut) * -1);padding-top:calc(var(--cut) + clamp(60px,10vh,120px))}
+.sec{padding-bottom:clamp(70px,12vh,140px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,56px)}
+.sec-head p{max-width:26rem;color:#cfc8bc}
+
+/* Equipo */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.tcard{position:relative;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.tcard:hover{transform:translateY(-2px)}
+.tphoto{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1613;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.tphoto img,.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.tcard:hover .tphoto img{transform:scale(1.03)}
+.tinfo{padding:16px 0 0;display:grid;gap:6px}
+.tinfo h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:2.1rem;line-height:.95}
+.tinfo p{color:#cfc8bc;font-size:.95rem}
+.tinfo .role{color:var(--red);font-weight:600;font-size:.95rem;margin-top:-2px}
+.tinfo .btn{margin-top:8px;justify-self:start}
+@media (max-width:900px){.team{grid-template-columns:1fr;max-width:480px}}
+
+/* Galería */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);font-size:.92rem;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease)}
+.chip:hover{border-color:rgba(237,230,218,.5)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.gal{columns:3;column-gap:clamp(12px,1.6vw,22px)}
+.gitem{position:relative;break-inside:avoid;margin-bottom:clamp(12px,1.6vw,22px);display:block;width:100%;overflow:hidden;background:#1a1613;aspect-ratio:4/5;transition:transform .35s var(--ease)}
+.gitem:nth-child(3n+2){aspect-ratio:1/1.12}
+.gitem:hover{transform:translateY(-2px)}
+.gitem:hover img{transform:scale(1.03)}
+.gitem .cap{position:absolute;left:0;bottom:0;right:0;padding:40px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;text-align:left;letter-spacing:.04em}
+.gitem[hidden]{display:none}
+.up{border:1px dashed rgba(237,230,218,.35);display:grid;place-items:center;text-align:center;padding:20px;color:var(--ash);aspect-ratio:4/3!important;cursor:pointer;position:relative;transition:border-color .25s,color .25s,background .25s}
+.up:hover,.up:focus-within{border-color:var(--red);color:var(--bone);background:rgba(224,42,31,.06)}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up b{display:block;font-family:var(--display);font-size:1.5rem;text-transform:uppercase;color:var(--bone)}
+.sk{background:linear-gradient(110deg,#1a1613 30%,#26201b 50%,#1a1613 70%);background-size:200% 100%;animation:sk 1.6s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (max-width:980px){.gal{columns:2}}
+@media (max-width:560px){.gal{columns:1}}
+#lb{margin:auto;width:min(560px,calc(100% - 24px));padding:0;border:1px solid var(--line);background:#0e0c0a;color:var(--bone);max-height:94vh}
+#lb::backdrop{background:rgba(0,0,0,.82)}
+#lb img{width:100%;display:block;max-height:78vh;object-fit:contain;background:#000}
+#lb .lbf{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+#lb h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.6rem}
+
+/* Productos */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.pcard{display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease)}
+.pcard:hover{transform:translateY(-2px)}
+.pimg{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1613}
+.pcard:hover .pimg img{transform:scale(1.03)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.pinfo{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pinfo h3{font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1}
+.pinfo p{color:var(--ash);font-size:.9rem;margin-top:4px}
+.pinfo .pr{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.addp{width:100%;min-height:48px;border:1px solid var(--line);font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;transition:background .25s,color .25s,border-color .25s,transform .15s var(--ease)}
+.addp:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.addp:active{transform:scale(.98)}
+@media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pgrid{gap:10px}.pinfo{flex-direction:column;gap:2px}}
+
+/* La casa */
+.house{background:var(--bone);color:var(--ink)}
+.house .h2{color:var(--ink)}
+.signwrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,6vh,70px)}
+.words{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3.6rem,13vw,13rem);line-height:.82}
+.words span{display:block}
+.words span:nth-child(2){color:var(--red);padding-left:.4em}
+.words span:nth-child(3){-webkit-text-stroke:2px var(--ink);color:transparent;padding-left:.9em}
+.sign{align-self:flex-start;padding:14px 26px;border:2px solid var(--red);color:var(--red);font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 14px rgba(224,42,31,.55);box-shadow:0 0 22px rgba(224,42,31,.35),inset 0 0 14px rgba(224,42,31,.25);animation:flick 5s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.45}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sign{animation:none}}
+.amen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);padding-top:26px;border-top:2px solid var(--ink)}
+.amen h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:1.9rem;line-height:1;margin-bottom:6px}
+.amen p{color:#3a352e}
+.hours{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(11,10,9,.25);font-size:.98rem}
+.hours b{font-weight:600}
+@media (max-width:760px){.amen{grid-template-columns:1fr}}
+
+/* Reservas */
+.book{background:var(--ink)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(20px,4vw,64px);align-items:start}
+.stepc{border-top:1px solid var(--line);padding:22px 0 26px}
+.stepc .sh{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.stepc .sn{font-family:var(--display);font-weight:900;font-size:1.5rem;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);color:var(--ash);transition:background .3s,color .3s,border-color .3s}
+.stepc.ok .sn{background:var(--red);border-color:var(--red);color:#fff}
+.stepc h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}
+.opt .ob{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);min-height:76px;transition:border-color .2s,background .2s,transform .15s var(--ease)}
+.opt:hover .ob{border-color:rgba(237,230,218,.5)}
+.opt:active .ob{transform:scale(.99)}
+.opt input:checked+.ob{border-color:var(--red);background:rgba(224,42,31,.12)}
+.opt input:focus-visible+.ob{outline:2px solid var(--red);outline-offset:3px}
+.opt .on{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1}
+.opt .os{color:var(--ash);font-size:.88rem}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;margin-bottom:14px}
+.day{position:relative;flex:0 0 auto}
+.day input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}
+.day input:disabled{cursor:not-allowed}
+.day .db{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:10px 8px;border:1px solid var(--line);transition:border-color .2s,background .2s,color .2s}
+.day .dw{font-size:.78rem;color:var(--ash);text-transform:uppercase}
+.day .dn{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1}
+.day input:checked+.db{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.day input:checked+.db .dw{color:#555}
+.day input:disabled+.db{opacity:.35}
+.day input:focus-visible+.db{outline:2px solid var(--red);outline-offset:3px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{position:relative}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}
+.slot input:disabled{cursor:not-allowed}
+.slot .sb{display:block;text-align:center;padding:12px 6px;border:1px solid var(--line);font-variant-numeric:tabular-nums;min-height:44px;transition:border-color .2s,background .2s,color .2s}
+.slot:hover input:not(:disabled)+.sb{border-color:rgba(237,230,218,.5)}
+.slot input:checked+.sb{background:var(--red);border-color:var(--red);color:#fff}
+.slot input:disabled+.sb{opacity:.3;text-decoration:line-through}
+.slot input:focus-visible+.sb{outline:2px solid var(--red);outline-offset:3px}
+.note{color:var(--ash);font-size:.9rem;margin-top:10px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.9rem;color:var(--ash)}
+.field input{background:rgba(237,230,218,.05);border:1px solid var(--line);min-height:50px;padding:0 14px;transition:border-color .2s,background .2s}
+.field input:focus{outline:none;border-color:var(--red);background:rgba(237,230,218,.08)}
+.field input[aria-invalid="true"]{border-color:#ff8a7a}
+.err{color:#ff9a8c;font-size:.85rem;min-height:1.1em}
+.summary{position:sticky;top:84px;border:1px solid var(--line);padding:22px;background:var(--coal)}
+.summary h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:2rem;margin-bottom:14px}
+.summary dl{display:grid;gap:10px;margin-bottom:16px}
+.summary dl div{display:flex;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.summary dt{color:var(--ash)}
+.summary dd{text-align:right;font-weight:500}
+.summary dd.none{color:var(--ash);font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.total b{font-family:var(--display);font-weight:800;font-size:2.2rem}
+.summary .btn{width:100%}
+.demo{color:var(--ash);font-size:.82rem;margin-top:12px}
+.done{border:1px solid var(--red);padding:clamp(22px,3vw,40px);background:linear-gradient(180deg,rgba(224,42,31,.1),transparent)}
+.done h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4rem);line-height:.9;margin-bottom:12px}
+.code{font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:.14em;color:var(--red)}
+.done dl{display:grid;gap:8px;margin:18px 0}
+.done dl div{display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+.done .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:980px){.book-grid{grid-template-columns:1fr}.summary{position:static;order:-1}}
+@media (max-width:520px){.opts,.fields{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--coal);padding:clamp(60px,10vh,100px) 0 26px;position:relative;z-index:7;overflow:hidden}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:clamp(30px,7vh,80px)}
+.foot h3{font-size:.9rem;font-weight:500;color:var(--ash);margin-bottom:12px}
+.foot li{padding:3px 0}
+.foot a,.foot button{text-decoration:none;text-align:left}
+.foot a:hover,.foot button:hover{color:var(--red)}
+.giant{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4rem,21vw,21rem);line-height:.8;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(237,230,218,.22);user-select:none}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;color:var(--ash);font-size:.85rem}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+/* Bolsa */
+.veil{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(440px,100%);background:#100e0c;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .5s var(--ease);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.d-head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:2rem}
+.x{width:44px;height:44px;display:grid;place-items:center;transition:background .2s}
+.x:hover{background:rgba(237,230,218,.1)}
+.x svg{width:18px;height:18px}
+.d-body{flex:1;overflow:auto;padding:6px 24px}
+.empty{padding:40px 0;color:var(--ash)}
+.empty .btn{margin-top:18px}
+.li{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.li .ph{width:70px;height:88px;background:#1a1613;overflow:hidden}
+.li img{width:100%;height:100%;object-fit:cover}
+.li h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.25rem;line-height:1}
+.li p{color:var(--ash);font-size:.85rem}
+.qty{display:inline-flex;align-items:center;margin-top:8px;border:1px solid var(--line)}
+.qty button{width:40px;height:40px;font-size:1.1rem;transition:background .2s}
+.qty button:hover{background:rgba(237,230,218,.1)}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.d-foot{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sub{display:flex;justify-content:space-between;font-size:1.1rem}
+.toast{position:fixed;left:50%;bottom:24px;z-index:140;transform:translate(-50%,30px);opacity:0;background:var(--bone);color:var(--ink);padding:13px 22px;font-weight:600;pointer-events:none;transition:transform .4s var(--ease),opacity .3s;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* Cursor */
+.cursor{position:fixed;left:0;top:0;z-index:150;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(224,42,31,.9);border-radius:50%;pointer-events:none;opacity:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,opacity .3s}
+.cursor.show{opacity:1}
+.cursor.big{width:68px;height:68px;margin:-34px 0 0 -34px;background:rgba(224,42,31,.85)}
+.cursor.drag{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--red)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* Mejora visual: luz, selección, antes/después, galería */
+::selection{background:var(--red);color:#fff}
+html{scrollbar-color:#3a342d var(--ink)}
+.ground::before{content:"";position:absolute;inset:-20% -10%;background:
+  linear-gradient(112deg,transparent 38%,rgba(237,230,218,.055) 42%,transparent 47%),
+  linear-gradient(112deg,transparent 52%,rgba(224,42,31,.07) 55%,transparent 60%),
+  linear-gradient(112deg,transparent 66%,rgba(174,183,188,.05) 68%,transparent 72%);
+  -webkit-mask-image:radial-gradient(70% 80% at 72% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(70% 80% at 72% 40%,#000 20%,transparent 80%)}
+.gitem .cap{transition:padding .35s var(--ease)}
+.gitem .more{position:absolute;left:16px;bottom:14px;font-size:.85rem;font-weight:600;color:var(--bone);opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.gitem:hover .cap,.gitem:focus-visible .cap{padding-bottom:38px}
+.gitem:hover .more,.gitem:focus-visible .more{opacity:1;transform:none}
+@media (hover:none){.gitem .more{display:none}}
+#lb .lbf{gap:16px;flex-wrap:wrap}
+#lb .lbs{color:var(--ash);font-size:.9rem;margin-top:2px}
+#lb .lbb{display:flex;gap:10px;flex-wrap:wrap}
+.ba-wrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1613;--p:50;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.ba .layer{position:absolute;inset:0}
+.ba .layer>div{width:100%;height:100%}
+.ba .layer img{width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 calc(var(--p) * 1%))}
+.ba .line{position:absolute;top:0;bottom:0;left:calc(var(--p) * 1%);width:2px;margin-left:-1px;background:var(--bone);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:calc(var(--p) * 1%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1.1rem;letter-spacing:-2px;pointer-events:none;box-shadow:0 0 0 5px rgba(11,10,9,.55);transition:transform .2s var(--ease)}
+.ba:active .knob{transform:scale(.92)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba input:focus-visible~.knob{outline:2px solid var(--bone);outline-offset:4px}
+.ba .tagb{position:absolute;top:14px;padding:6px 11px;background:rgba(11,10,9,.78);font-weight:600;font-size:.82rem;pointer-events:none}
+.ba .tagb.l{left:14px}.ba .tagb.r{right:42px}
+.ba-info h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,4vw,3.4rem);line-height:.92}
+.ba-info .what{color:#cfc8bc;margin:10px 0 18px;max-width:30rem}
+.ba-meta{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--ash);font-variant-numeric:tabular-nums;margin-bottom:22px}
+.ba-meta b{color:var(--bone);font-weight:600}
+.ba-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ba-note{margin-top:16px;color:var(--ash);font-size:.85rem}
+@media (max-width:820px){.ba-wrap{grid-template-columns:minmax(0,1fr)}.ba{max-width:440px}}
+@media (prefers-reduced-motion:reduce){.gitem .more,.ba .knob{transition:none}}
+
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);list-style:none}
+.voice{display:flex;flex-direction:column;gap:18px;padding:clamp(18px,2vw,28px);border:1px solid var(--line);background:rgba(21,19,15,.7)}
+.voice q{font-size:1.12rem;line-height:1.5;color:var(--bone);quotes:none}
+.voice .who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.voice .av{width:56px;height:56px;border-radius:50%;overflow:hidden;background:#1a1613;flex:none}
+.voice .av img{width:170%;height:auto;max-width:none;margin:-8% 0 0 -35%;display:block}
+.voice b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.25rem;letter-spacing:.03em}
+.voice span.s{color:var(--ash);font-size:.88rem}
+@media (max-width:900px){.voices{grid-template-columns:minmax(0,1fr)}}
+.stick{display:none}
+@media (max-width:820px){
+  .stick{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;transform:translateY(160%);transition:transform .45s var(--ease)}
+  .stick.on{transform:none}.stick .btn{width:100%}
+  footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){.stick{transition:none}}
+
+.menubtn{display:none;min-width:44px;min-height:44px;border:1px solid var(--line);align-items:center;justify-content:center;transition:background .25s var(--ease),transform .15s var(--ease)}
+.menubtn:active{transform:scale(.95)}
+.menubtn i,.menubtn i::before{display:block;width:18px;height:2px;background:var(--bone);position:relative;transition:transform .3s var(--ease)}
+.menubtn i::before{content:"";position:absolute;top:6px;left:0}
+.menubtn[aria-expanded="true"] i{transform:translateY(3px) rotate(45deg)}
+.menubtn[aria-expanded="true"] i::before{transform:translateY(-6px) rotate(-90deg);top:6px}
+.menu{position:fixed;inset:0;z-index:65;background:rgba(11,10,9,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px var(--gut) 40px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}
+.menu.on{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+.menu a:not(.btn){font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,12vw,4rem);line-height:1.05;text-decoration:none;padding:6px 0;display:block}
+.menu a[aria-current="true"]{color:var(--red)}
+.menu .btn{margin-top:22px;align-self:flex-start}
+.nl[aria-current="true"]::after{transform:scaleX(1)}
+footer a,footer button{display:inline-block;padding:10px 0}
+@media (max-width:900px){.menubtn{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.menu,.menubtn i,.menubtn i::before{transition:none}}
+</style>
+</head>
+<body>
+<noscript><p style="position:relative;z-index:9;padding:120px 24px;font-size:1.2rem">Filo Negro Barbería · Calle 63 con carrera 7, Chapinero, Bogotá · lunes a sábado, 10 a. m. a 8 p. m. Activa JavaScript para ver el sitio y reservar tu cita.</p></noscript>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true">Filo</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="bars" id="bars" aria-hidden="true"><i></i><i></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<a class="skip" href="#reservas">Saltar a las reservas</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Filo Negro, inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 18L19 4l2 3-14 14z"/><path d="M6 15l3 3"/></svg>Filo Negro</a>
+  <nav aria-label="Principal"><ul>
+    <li><a class="nl" href="#servicios">Servicios</a></li>
+    <li><a class="nl" href="#equipo">Equipo</a></li>
+    <li><a class="nl" href="#galeria">Galería</a></li>
+    <li><a class="nl" href="#productos">Productos</a></li>
+    <li><a class="nl" href="#casa">La casa</a></li>
+  </ul></nav>
+  <div class="nav-r">
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i></button>
+    <button class="bagbtn" id="bagbtn" aria-haspopup="dialog" aria-controls="drawer">Bolsa <span class="count" id="count" aria-label="0 artículos">0</span></button>
+    <a class="btn btn-red btn-sm" href="#reservas" data-magnetic><span>Reservar</span></a>
+  </div>
+</header>
+<div class="menu" id="menu" aria-label="Menú">
+  <a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#galeria">Galería</a><a href="#resultados">Resultados</a><a href="#productos">Productos</a><a href="#casa">La casa</a>
+  <a class="btn btn-red" href="#reservas"><span>Reservar mi cita</span></a>
+</div>
+
+
+<main>
+  <section id="inicio" class="hero" data-pose="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <h1 class="h1" id="h1"><span class="ln"><span>Líneas</span></span><span class="ln"><span class="r">con filo.</span></span></h1>
+      <div class="hero-row">
+        <div>
+          <p class="lede" data-in>Barbería de autor en Chapinero, Bogotá. Cortes de precisión, navaja clásica y barba esculpida, con cita previa y sin afán.</p>
+          <div class="cta" data-in>
+            <a class="btn btn-red" href="#reservas" data-magnetic data-cursor="big"><span>Reservar mi cita</span></a>
+            <a class="link" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <dl class="facts" data-in>
+          <div><dt>Desde $ 55.000</dt><dd>corte de autor</dd></div>
+          <div><dt>Lunes a sábado</dt><dd>10 a. m. a 8 p. m.</dd></div>
+          <div><dt>3 barberos</dt><dd>cupos limitados</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifiesto" class="manifest" data-pose="manifest" aria-label="Manifiesto">
+    <div class="wrap"><p class="big" id="big">Aquí no se corta rápido. Se corta bien: una línea, un filo, una sola pasada y la cara que querías.</p></div>
+  </section>
+
+  <section id="servicios" class="svc" data-pose="svc" aria-labelledby="h-sv">
+    <div class="svc-grid">
+      <div class="svc-list">
+        <h2 class="h2" id="h-sv">Servicios</h2>
+        <ul id="sitems" role="group" aria-label="Elige un servicio"></ul>
+      </div>
+      <div class="svc-stage" id="stage" data-cursor="drag"></div>
+      <div class="svc-panel" id="spanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="equipo" class="pane cutTop sec" aria-labelledby="h-eq">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2" id="h-eq">Tres barberos.<br>Una sola vara.</h2><p>Cada uno con su especialidad. Elige con quién quieres sentarte o deja que te asignemos al primero libre.</p></div>
+      <ul class="team" id="team"></ul>
+    </div>
+  </section>
+
+  <section id="galeria" class="pane sec" aria-labelledby="h-ga" style="background:var(--coal)">
+    <div class="wrap" style="padding-top:clamp(50px,8vh,100px)">
+      <div class="sec-head"><h2 class="h2" id="h-ga">Galería</h2>
+        <div class="filters" role="group" aria-label="Filtrar galería" id="filters">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">Todo</button>
+          <button class="chip" type="button" data-f="cortes" aria-pressed="false">Cortes</button>
+          <button class="chip" type="button" data-f="barbas" aria-pressed="false">Barbas</button>
+          <button class="chip" type="button" data-f="herramientas" aria-pressed="false">Herramientas</button>
+        </div></div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <section id="resultados" class="pane sec" aria-labelledby="h-re" style="background:var(--ink)">
+    <div class="wrap" style="padding-top:clamp(60px,10vh,120px)">
+      <div class="sec-head"><h2 class="h2" id="h-re">Del antes<br>al después</h2><p>Desliza para ver lo que hace una hora en la silla. Clientes de demostración.</p></div>
+      <div class="ba-wrap">
+        <div class="ba" id="ba"></div>
+        <div class="ba-info" id="bainfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voces" class="pane sec" aria-labelledby="h-vo" style="background:var(--coal)">
+    <div class="wrap" style="padding-top:clamp(60px,10vh,110px)">
+      <div class="sec-head"><h2 class="h2" id="h-vo">Lo que dicen<br>en la silla</h2><p>Opiniones de clientes de demostración.</p></div>
+      <ul class="voices" id="voices"></ul>
+    </div>
+  </section>
+
+  <section id="productos" class="pane sec" aria-labelledby="h-pr">
+    <div class="wrap" style="padding-top:clamp(60px,10vh,120px)">
+      <div class="sec-head"><h2 class="h2" id="h-pr">Para llevarte<br>la silla a casa</h2><p>Lo que usamos en la barra, en lata o en frasco. Se recoge en la barbería o se envía a todo el país.</p></div>
+      <ul class="pgrid" id="pgrid"></ul>
+    </div>
+  </section>
+
+  <section id="casa" class="pane house sec" aria-labelledby="h-ca" style="padding-top:clamp(70px,12vh,140px)">
+    <div class="wrap">
+      <h2 class="sr" id="h-ca">La casa</h2>
+      <div class="signwrap">
+        <p class="words" aria-hidden="true"><span>Cuero.</span><span>Acero.</span><span>Humo.</span></p>
+        <p class="sign" aria-hidden="true">Abierto</p>
+      </div>
+      <div class="amen">
+        <div><h3>Silla de cuero</h3><p>Sillones restaurados de los años cincuenta, con espejo de pared completa y luz cálida sobre cada puesto.</p></div>
+        <div><h3>Toalla a 52 grados</h3><p>Cada barba y cada navaja empieza con vapor y termina con tónico frío. No se cobra aparte.</p></div>
+        <div><h3>Mientras esperas</h3><p>Café de origen o un trago de whisky en la barra, con vinilos de fondo. Sin televisores.</p></div>
+      </div>
+      <div class="hours">
+        <span><b>Dirección</b> Calle 63 con carrera 7, Chapinero, Bogotá</span>
+        <span><b>Horario</b> lunes a sábado, 10 a. m. a 8 p. m.</span>
+        <span><b>Domingos</b> cerrado</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservas" class="pane book sec" aria-labelledby="h-rs">
+    <div class="wrap" style="padding-top:clamp(70px,12vh,140px)">
+      <div class="sec-head"><h2 class="h2" id="h-rs">Reserva tu silla</h2><p>Cuatro pasos y listo. Ves los horarios libres de cada barbero en tiempo real.</p></div>
+      <div class="book-grid" id="bookgrid"></div>
+    </div>
+  </section>
+</main>
+
+<div class="stick" id="stick"><button type="button" class="btn btn-red" data-book="corte"><span>Reservar mi cita</span></button></div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>Filo Negro</h3><p style="color:#cfc8bc;max-width:24rem">Barbería de autor. Cortes de precisión, navaja clásica y barba esculpida desde 2019.</p></div>
+      <div><h3>Explorar</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#galeria">Galería</a></li><li><a href="#productos">Productos</a></li></ul></div>
+      <div><h3>Tu cita</h3><ul><li><a href="#reservas">Reservar</a></li><li><button type="button" id="footbag">Abrir la bolsa</button></li></ul></div>
+    </div>
+    <div class="giant" aria-hidden="true">Filo Negro</div>
+    <div class="legal"><span>Filo Negro es una marca ficticia creada como demostración.</span><span>Chapinero, Bogotá</span></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Imagen ampliada"><img alt="" id="lbimg"><div class="lbf"><div><h3 id="lbt"></h3><p class="lbs" id="lbs"></p></div><div class="lbb"><button type="button" class="btn btn-red btn-sm" id="lbr" hidden><span>Reservar este servicio</span></button><button type="button" class="btn btn-line btn-sm" id="lbx">Cerrar</button></div></div></dialog>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="d-head"><h2 id="d-title">Tu bolsa</h2><button class="x" id="dclose" aria-label="Cerrar la bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="d-body" id="dbody"></div>
+  <div class="d-foot" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => innerWidth < 900;
+const cop = n => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Datos ---------- */
+const SERVICES = [
+  { id: 'corte', name: 'Corte de autor', obj: 'scissors', min: 45, price: 55000, desc: 'Consulta de rostro, corte a tijera y máquina, degradado limpio y acabado con navaja en cuello y patillas.', inc: ['Consulta de 5 minutos', 'Lavado y peinado con producto', 'Perfilado con navaja'] },
+  { id: 'barba', name: 'Barba esculpida', obj: 'brush', min: 40, price: 40000, desc: 'Diseño de barba según tu mandíbula, con vapor, aceite y línea marcada.', inc: ['Toalla caliente a 52 °C', 'Diseño y perfilado', 'Aceite y bálsamo final'] },
+  { id: 'navaja', name: 'Navaja clásica', obj: 'razor', min: 45, price: 65000, desc: 'Rasurado completo a navaja recta, en dos pasadas, como se hacía antes y como pocos lo hacen hoy.', inc: ['Dos pasadas con espuma de brocha', 'Toalla caliente y fría', 'After shave sin alcohol'] },
+  { id: 'ritual', name: 'Ritual completo', obj: 'tin', min: 90, price: 95000, desc: 'Corte de autor, barba esculpida y toalla caliente en una sola sesión larga. Incluye un trago.', inc: ['Corte y barba con el mismo barbero', 'Masaje de cuero cabelludo', 'Whisky o café de origen'] }
+];
+const BARBERS = [
+  { id: 'mateo', name: 'Mateo Rincón', role: 'Degradados y textura', bust: 'fade', o: { tone: 1, hair: 1, seed: 21, outfit: 'shirt' }, bio: 'Doce años con la máquina en la mano. Si pides un fade limpio, es con él.' },
+  { id: 'santiago', name: 'Santiago Ardila', role: 'Barba y navaja', bust: 'beard', o: { tone: 5, hair: 3, gray: 1, seed: 22, outfit: 'shirt' }, bio: 'Formado en barbería clásica. Sus líneas de barba no se mueven en dos semanas.' },
+  { id: 'camila', name: 'Camila Ortiz', role: 'Pompadour y diseño', bust: 'pompa', o: { tone: 4, hair: 2, seed: 23, outfit: 'shirt' }, bio: 'Volumen, tijera larga y mucho criterio de proporción para cabello medio y largo.' }
+];
+const PRODUCTS = [
+  { id: 'pomada', name: 'Pomada de agarre', note: 'Brillo medio, 100 g', price: 48000, shape: 'tin', label: 'POMADA', c: 0xE02A1F },
+  { id: 'cera', name: 'Cera mate', note: 'Textura seca, 100 g', price: 42000, shape: 'tin', label: 'CERA MATE', c: 0x9AA3A8 },
+  { id: 'aceite', name: 'Aceite de barba', note: 'Cedro y cuero, 30 ml', price: 52000, shape: 'bottle', label: 'ACEITE', c: 0xE02A1F },
+  { id: 'after', name: 'After shave', note: 'Sin alcohol, 120 ml', price: 58000, shape: 'tall', label: 'AFTER', c: 0xEDE6DA }
+];
+const GALLERY = [
+  { id: 'g-fade', t: 'Fade clásico', tag: 'cortes', bust: 'fade', rim: 'red', svc: 'corte', o: { tone: 2, hair: 0, seed: 1 } },
+  { id: 'g-pompa', t: 'Pompadour', tag: 'cortes', bust: 'pompa', rim: 'steel', svc: 'corte', o: { tone: 4, hair: 2, seed: 2 } },
+  { id: 'g-crop', t: 'Crop texturizado', tag: 'cortes', bust: 'crop', rim: 'red', svc: 'corte', o: { tone: 3, hair: 0, seed: 3 } },
+  { id: 'g-beard', t: 'Barba completa', tag: 'barbas', bust: 'beard', rim: 'steel', svc: 'barba', o: { tone: 1, hair: 1, seed: 4 } },
+  { id: 'g-taper', t: 'Taper y barba', tag: 'barbas', bust: 'taperbeard', rim: 'red', svc: 'ritual', o: { tone: 5, hair: 3, gray: 1, seed: 5 } },
+  { id: 'g-rap', t: 'Rapado a navaja', tag: 'cortes', bust: 'rapado', rim: 'steel', svc: 'navaja', o: { tone: 0, hair: 0, seed: 6 } },
+  { id: 'g-razor', t: 'Navaja recta', tag: 'herramientas', tool: 'razor', rim: 'red', svc: 'navaja' },
+  { id: 'g-scis', t: 'Tijera de corte', tag: 'herramientas', tool: 'scissors', rim: 'steel', svc: 'corte' },
+  { id: 'g-brush', t: 'Brocha de tejón', tag: 'herramientas', tool: 'brush', rim: 'red', svc: 'barba' }
+];
+
+const BA = [
+  { id: 'fade', name: 'Andrés, 34', what: 'Fade clásico y barba perfilada', svc: 'ritual', before: 'shaggybeard', after: 'taperbeard', o: { tone: 1, hair: 1, seed: 31 } },
+  { id: 'pompa', name: 'Julián, 27', what: 'Pompadour con degradado bajo', svc: 'corte', before: 'shaggy', after: 'pompa', o: { tone: 4, hair: 2, seed: 32 } },
+  { id: 'hector', name: 'Héctor, 58', what: 'Barba esculpida y contorno a navaja', svc: 'barba', before: 'shaggybeard', after: 'beard', o: { tone: 2, hair: 3, gray: 1, seed: 33 } }
+];
+
+/* ---------- Estado ---------- */
+let svcSel = 0;
+const B = { service: 'corte', barber: 'any', date: null, time: null, name: '', phone: '', email: '', done: null, errors: {} };
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('filo-bolsa') || '[]').filter(i => PRODUCTS.some(p => p.id === i.id)); } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem('filo-bolsa', JSON.stringify(cart)); } catch (e) {} };
+
+/* ---------- 3D: base ---------- */
+let renderer, scene, camera, envTex, halo, dust, stage, glint, glOK = false;
+const view = { camZ: 10, fov: 32 };
+const state = { nx: .45, ny: 0, s: .9, rotZ: -.5, tilt: 0 };
+const tools = {};
+let curTool = 'razor', dragAcc = 0, dragVel = 0, dragging = false, scrollSpin = 0, mx = 0, my = 0, smx = 0, smy = 0;
+const NORM = 3.6;
+const thumbs = {};
+const queue = [];
+
+const steelM = () => new THREE.MeshStandardMaterial({ color: 0xd5dbde, metalness: 1, roughness: .13, envMapIntensity: 1.9 });
+const brassM = () => new THREE.MeshStandardMaterial({ color: 0xb8925a, metalness: 1, roughness: .28, envMapIntensity: 1.5 });
+const lacM = (c = 0x100d0b) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .28, metalness: .1, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 1.3 });
+
+function initGL() {
+  if (typeof THREE === 'undefined') return false;
+  try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return false; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0x000000, 0);
+  camera = new THREE.PerspectiveCamera(view.fov, innerWidth / innerHeight, .1, 80);
+  camera.position.set(0, 0, view.camZ);
+  scene = new THREE.Scene();
+  envTex = makeEnv(); scene.environment = envTex;
+  addLights(scene, 'red');
+  stage = new THREE.Group(); scene.add(stage);
+  halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex('rgba(255,255,255,.9)', 'rgba(255,255,255,0)'), color: 0xE02A1F, transparent: true, opacity: .34, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.position.z = -3; scene.add(halo);
+  dust = makeDust(); scene.add(dust);
+  glint = new THREE.PointLight(0xfff4e6, 0, 14, 1.6); glint.position.set(-6, 1, 4); scene.add(glint);
+  return true;
+}
+function makeEnv() {
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(40, 40, 40), new THREE.MeshBasicMaterial({ color: 0x050505, side: THREE.BackSide })));
+  const panel = (w, h, pos, col, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0, 0); s.add(m); };
+  panel(14, 3, [0, 14, 2], 0xffffff, 6);
+  panel(2.5, 18, [-12, 0, 4], 0xffffff, 7);
+  panel(3, 18, [12, 0, -4], 0xff3020, 6);
+  panel(1.5, 16, [6, 0, 12], 0xcfe6ff, 4);
+  panel(10, 2, [0, -8, 8], 0xffffff, .8);
+  panel(18, 12, [0, 1, 15], 0xffffff, .9);
+  panel(16, 2, [0, 9, 9], 0xffffff, 3);
+  panel(8, 8, [0, 2, -14], 0xff4a30, 2);
+  const pm = new THREE.PMREMGenerator(renderer); const t = pm.fromScene(s, .02).texture; pm.dispose(); return t;
+}
+function addLights(sc, rim) {
+  sc.add(new THREE.AmbientLight(0x8890a0, .25));
+  const key = new THREE.DirectionalLight(0xfff2e4, 2.4); key.position.set(-4, 6, 7); sc.add(key);
+  const r = new THREE.DirectionalLight(rim === 'red' ? 0xff2d1c : 0x9ad0ff, 3.2); r.position.set(7, 2, -4); sc.add(r);
+  const r2 = new THREE.PointLight(rim === 'red' ? 0xff5a3a : 0xbfe0ff, 30, 22); r2.position.set(-4, -3, 5); sc.add(r2);
+}
+function dotTex(a, b) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function makeDust() {
+  const N = 240, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 14; pos[i * 3 + 1] = (Math.random() - .5) * 9; pos[i * 3 + 2] = -5 + Math.random() * 8; spd[i] = .04 + Math.random() * .1; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.PointsMaterial({ size: .06, map: dotTex('rgba(255,230,215,1)', 'rgba(255,230,215,0)'), transparent: true, opacity: .6, depthWrite: false, blending: THREE.AdditiveBlending });
+  const p = new THREE.Points(g, m); p.userData.spd = spd; return p;
+}
+
+/* ---------- 3D: objetos ---------- */
+function extrude(build, depth, bev) {
+  const s = new THREE.Shape(); build(s);
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 28 });
+  g.translate(0, 0, -depth / 2); return g;
+}
+function buildRazor() {
+  const g = new THREE.Group();
+  const blade = new THREE.Group();
+  blade.add(new THREE.Mesh(extrude(s => { s.moveTo(-.1, .18); s.lineTo(.5, .42); s.lineTo(3.2, .42); s.quadraticCurveTo(3.6, .42, 3.5, .1); s.quadraticCurveTo(3.3, -.2, 2.8, -.34); s.lineTo(.5, -.34); s.lineTo(-.1, -.18); s.closePath(); }, .05, .015), steelM()));
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(2.9, .1, .13), steelM()); spine.position.set(1.8, .42, 0); blade.add(spine);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(2.4, .012, .07), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .05, envMapIntensity: 3 })); edge.position.set(1.6, -.335, 0); blade.add(edge);
+  g.add(blade);
+  const hs = (z) => { const m = new THREE.Mesh(extrude(s => { s.moveTo(.18, .32); s.lineTo(-2.8, .28); s.quadraticCurveTo(-3.35, .24, -3.3, -.12); s.quadraticCurveTo(-3.2, -.42, -2.7, -.36); s.lineTo(.18, -.3); s.quadraticCurveTo(.4, 0, .18, .32); }, .1, .03), lacM(0x120e0b)); m.position.z = z; g.add(m); };
+  hs(.14); hs(-.14);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .5, 24), brassM()); pin.rotation.x = Math.PI / 2; g.add(pin);
+  const pin2 = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .5, 16), brassM()); pin2.rotation.x = Math.PI / 2; pin2.position.set(-3.0, .02, 0); g.add(pin2);
+  g.userData.setOpen = v => { blade.rotation.z = Math.PI * (1 - v); };
+  g.userData.setOpen(1);
+  return g;
+}
+function buildScissors() {
+  const g = new THREE.Group();
+  const mk = (sign) => {
+    const b = new THREE.Group();
+    const blade = new THREE.Mesh(extrude(s => { s.moveTo(3.2, 0); s.lineTo(.2, .22); s.lineTo(-.8, .15); s.lineTo(-1.25, .1); s.lineTo(-1.25, -.1); s.lineTo(-.8, -.15); s.lineTo(.2, -.12); s.closePath(); }, .04, .012), steelM());
+    blade.scale.y = sign; blade.position.z = sign * .035; b.add(blade);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.5, .09, 20, 48), lacM(0x0c0a09)); ring.position.set(-1.85, sign * -.05, sign * .035); b.add(ring);
+    return b;
+  };
+  const a = mk(1), c = mk(-1); g.add(a, c);
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .24, 24), brassM()); screw.rotation.x = Math.PI / 2; g.add(screw);
+  g.userData.setOpen = v => { const ang = .05 + v * .42; a.rotation.z = ang; c.rotation.z = -ang; };
+  g.userData.setOpen(.5);
+  return g;
+}
+function buildBrush() {
+  const g = new THREE.Group();
+  const prof = [[0, 0], [.28, 0], [.4, .2], [.3, .9], [.26, 1.5], [.42, 2.2], [.5, 2.6], [0, 2.6]].map(p => new THREE.Vector2(p[0], p[1]));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), lacM(0x0e0b09)));
+  const fer = new THREE.Mesh(new THREE.CylinderGeometry(.56, .5, .26, 48), brassM()); fer.position.y = 2.72; g.add(fer);
+  const N = 1800, geo = new THREE.CylinderGeometry(.012, .024, 1, 4, 1, true); geo.translate(0, .5, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .85, metalness: 0 });
+  const im = new THREE.InstancedMesh(geo, mat, N);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const r = Math.sqrt(Math.random()) * .46, a = Math.random() * 6.283;
+    const bx = Math.cos(a) * r, bz = Math.sin(a) * r;
+    const lean = .06 + r * 1.15 + Math.random() * .12;
+    const d = new THREE.Vector3(Math.cos(a) * lean, 1, Math.sin(a) * lean).normalize();
+    const len = 1.0 + Math.random() * .2 - r * .25;
+    q.setFromUnitVectors(up, d);
+    m4.compose(new THREE.Vector3(bx, 2.82, bz), q, new THREE.Vector3(1, len, 1));
+    im.setMatrixAt(i, m4);
+    const t = Math.random(); col.setRGB(.78 - t * .2, .68 - t * .2, .52 - t * .2); im.setColorAt(i, col);
+  }
+  g.add(im);
+  return g;
+}
+function labelTex(text, c) {
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const x = cv.getContext('2d');
+  x.fillStyle = '#EDE6DA'; x.fillRect(0, 0, 1024, 512);
+  x.fillStyle = '#0B0A09'; x.fillRect(0, 0, 1024, 70); x.fillRect(0, 442, 1024, 70);
+  x.fillStyle = '#' + new THREE.Color(c).getHexString(); x.fillRect(0, 70, 1024, 14); x.fillRect(0, 428, 1024, 14);
+  x.fillStyle = '#0B0A09'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '900 128px "Big Shoulders Display", Impact, "Arial Narrow", sans-serif'; x.fillText('FILO NEGRO', 512, 215);
+  x.font = '800 70px "Big Shoulders Display", Impact, "Arial Narrow", sans-serif'; x.fillText(text, 512, 330);
+  x.fillStyle = '#EDE6DA'; x.font = '700 40px "Big Shoulders Display", Impact, sans-serif'; x.fillText('BARBERÍA DE AUTOR', 512, 36); x.fillText('LOTES CORTOS', 512, 476);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function buildTin(label = 'POMADA', c = 0xE02A1F) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .8, 64), new THREE.MeshStandardMaterial({ color: 0x0f0d0b, metalness: .9, roughness: .35, envMapIntensity: 1.4 })); g.add(body);
+  const side = new THREE.Mesh(new THREE.CylinderGeometry(1.21, 1.21, .5, 64, 1, true, -Math.PI * .8, Math.PI * 1.6), new THREE.MeshStandardMaterial({ map: labelTex(label, c), roughness: .55, metalness: .1 })); g.add(side);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.24, .22, 64), steelM()); lid.position.y = .5; g.add(lid);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(1.08, 64), new THREE.MeshStandardMaterial({ color: 0x0b0a09, metalness: .6, roughness: .3, envMapIntensity: 1.5 })); top.rotation.x = -Math.PI / 2; top.position.y = .612; g.add(top);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.78, .02, 12, 64), new THREE.MeshStandardMaterial({ color: c, metalness: .6, roughness: .3, emissive: c, emissiveIntensity: .35 })); ring.rotation.x = Math.PI / 2; ring.position.y = .615; g.add(ring);
+  return g;
+}
+function buildBottle(kind, label, c) {
+  const g = new THREE.Group();
+  const tall = kind === 'tall', H = tall ? 2.8 : 2.1, R = tall ? .62 : .78;
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x0a0907, roughness: .08, metalness: .2, clearcoat: 1, envMapIntensity: 1.8 });
+  const prof = [[0, 0], [R - .08, 0], [R, .08], [R, H * .72], [R * .6, H * .86], [.22, H * .93], [.22, H], [0, H]].map(p => new THREE.Vector2(p[0], p[1]));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 64), glass));
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(R + .012, R + .012, H * .4, 48, 1, true, -Math.PI * .62, Math.PI * 1.24), new THREE.MeshStandardMaterial({ map: labelTex(label, c), roughness: .55 })); lab.position.y = H * .38; g.add(lab);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .4, 32), brassM()); cap.position.y = H + .18; g.add(cap);
+  if (kind === 'bottle') { const bulb = new THREE.Mesh(new THREE.SphereGeometry(.26, 24, 20), new THREE.MeshStandardMaterial({ color: 0x120f0d, roughness: .6 })); bulb.scale.y = 1.5; bulb.position.y = H + .6; g.add(bulb); }
+  else { const top = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .18, 32), lacM(0x0c0a09)); top.position.y = H + .47; g.add(top); }
+  return g;
+}
+/* ---------- Clientes: busto esculpido, pelo de hebras y capa ---------- */
+const TONES = [0xe3bb98, 0xc99068, 0x9c6842, 0x6d4529, 0xf1d3b8, 0xb27d55];
+const HAIRS = [0x15110e, 0x2c1c11, 0x4d2a14, 0x4a4540];
+const HEADS = [.8, 1.05, .92];
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const gauss = (x, y, cx, cy, sx, sy) => Math.exp(-(((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2));
+function rng(seed) { let s = (seed || 1) >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function scalpAmt(ux, uy, uz, wild) {
+  const line = wild ? .36 : .56 + .1 * (1 - Math.abs(ux));
+  const front = uz > .25 ? smooth(line - .05, line + .05, uy) : 1;
+  return front * smooth(wild ? -.8 : -.6, wild ? -.45 : -.22, uy);
+}
+function beardAmt(ux, uy, uz) {
+  if (uz < -.05) return 0;
+  const top = -.2 + .3 * Math.abs(ux);
+  let a = smooth(top, top - .08, uy) * smooth(-1, -.82, -uy) * smooth(.9, .78, Math.abs(ux));
+  if (uy > -.62 && uy < -.44 && Math.abs(ux) < .26) a = 0;
+  return a;
+}
+function sculptHead(skinC, hairC, style, wild) {
+  const geo = new THREE.SphereGeometry(1, 128, 96), pa = geo.attributes.position;
+  const cols = new Float32Array(pa.count * 3), sk = new THREE.Color(skinC), shade = new THREE.Color(hairC).multiplyScalar(.55), c = new THREE.Color();
+  const hasBeard = /beard/.test(style), shadow = style === 'rapado' ? .55 : (style === 'crop' ? .5 : .62);
+  for (let i = 0; i < pa.count; i++) {
+    const ux = pa.getX(i), uy = pa.getY(i), uz = pa.getZ(i);
+    let x = ux * HEADS[0], y = uy * HEADS[1], z = uz * HEADS[2];
+    const f = smooth(.05, .55, uz), low = smooth(0, 1, -uy);
+    x *= 1 - .2 * low; z *= 1 - .06 * low;
+    z += .09 * gauss(ux, uy, 0, -.86, .35, .16) * f;
+    z += .21 * gauss(ux, uy, 0, -.14, .11, .22) * f;
+    z += .06 * gauss(ux, uy, 0, .12, .07, .3) * f;
+    z += .055 * gauss(ux, uy, 0, .3, .55, .07) * f;
+    z += .03 * (gauss(ux, uy, .5, -.05, .2, .18) + gauss(ux, uy, -.5, -.05, .2, .18)) * f;
+    z -= .06 * (gauss(ux, uy, .34, .15, .14, .08) + gauss(ux, uy, -.34, .15, .14, .08)) * f;
+    z += .036 * gauss(ux, uy, 0, -.47, .22, .045) * f;
+    z += .044 * gauss(ux, uy, 0, -.57, .19, .05) * f;
+    z -= .032 * Math.exp(-(((uy + .515) / .013) ** 2)) * Math.exp(-((ux / .24) ** 2)) * f;
+    pa.setXYZ(i, x, y, z);
+    c.copy(sk);
+    const sa = scalpAmt(ux, uy, uz, wild) * (style === 'rapado' ? smooth(-.2, .5, uy) : smooth(-.15, .65, uy) * .9 + (style === 'pompa' || wild ? .1 : 0));
+    c.lerp(shade, Math.min(1, sa * shadow * 1.2));
+    if (hasBeard || wild === 2) c.lerp(shade, beardAmt(ux, uy, uz) * .55);
+    cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+  return geo;
+}
+function strandsMesh(list, hairC, skinC) {
+  const geo = new THREE.CylinderGeometry(.004, .013, 1, 3, 1, true); geo.translate(0, .5, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .5, metalness: .05, envMapIntensity: 1.1 });
+  const im = new THREE.InstancedMesh(geo, mat, list.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color(), base = new THREE.Color(hairC), skin = new THREE.Color(skinC);
+  list.forEach((s, i) => {
+    q.setFromUnitVectors(up, s.d); const w = .85 + s.len * 1.3;
+    m4.compose(s.p, q, new THREE.Vector3(w, s.len, w)); im.setMatrixAt(i, m4);
+    col.copy(base).multiplyScalar(s.k); if (s.skin) col.lerp(skin, s.skin); im.setColorAt(i, col);
+  });
+  return im;
+}
+function hairList(style, wild, r) {
+  const out = [], N = wild ? 7000 : style === 'rapado' ? 4200 : style === 'pompa' ? 7200 : 6200;
+  let tries = 0;
+  while (out.length < N && tries < N * 14) {
+    tries++;
+    const u = r() * 2 - 1, th = r() * 6.2832, rr = Math.sqrt(1 - u * u);
+    const ux = rr * Math.cos(th), uy = u, uz = rr * Math.sin(th);
+    if (r() > scalpAmt(ux, uy, uz, wild)) continue;
+    const p = new THREE.Vector3(ux * HEADS[0], uy * HEADS[1], uz * HEADS[2]);
+    const n = new THREE.Vector3(ux / HEADS[0], uy / HEADS[1], uz / HEADS[2]).normalize();
+    const top = smooth(.1, .75, uy), jit = new THREE.Vector3(r() - .5, r() - .5, r() - .5);
+    let len, d, stub = 0;
+    if (wild) { len = .26 + r() * .18 + .14 * top; d = n.clone().multiplyScalar(.55).add(new THREE.Vector3(0, -.75, 0)).add(jit.multiplyScalar(.8)); }
+    else if (style === 'rapado') { len = .014; d = n.clone(); stub = .4; }
+    else if (style === 'pompa') {
+      const t = smooth(.3, .9, uy); len = .06 + .1 * smooth(-.1, .3, uy) + .46 * t; stub = (1 - smooth(-.1, .4, uy)) * .5;
+      d = n.clone().multiplyScalar(1 - t * .75).add(new THREE.Vector3(0, .85, uz > 0 ? -.25 : -.45).multiplyScalar(t * .9)).add(jit.multiplyScalar(.22));
+    } else if (style === 'crop') {
+      const t = smooth(.35, .85, uy); len = .035 + .13 * t; stub = (1 - smooth(-.1, .5, uy)) * .55;
+      d = n.clone().multiplyScalar(1 - t * .7).add(new THREE.Vector3(0, -.15, 1).multiplyScalar(t * .8)).add(jit.multiplyScalar(.5));
+    } else {
+      const t = smooth(.35, .9, uy); len = .028 + .07 * smooth(-.1, .45, uy) + .15 * t; stub = (1 - smooth(-.1, .5, uy)) * .6;
+      d = n.clone().multiplyScalar(1 - t * .6).add(new THREE.Vector3(0, 1, -.2).multiplyScalar(t * .6)).add(jit.multiplyScalar(.18));
+    }
+    out.push({ p: p.sub(n.clone().multiplyScalar(.03)), d: d.normalize(), len, k: .7 + r() * .6, skin: stub });
+  }
+  return out;
+}
+function beardList(style, r) {
+  const out = [], full = style === 'beard' || style === 'shaggybeard', N = full ? 4600 : 3000;
+  let tries = 0;
+  while (out.length < N && tries < N * 40) {
+    tries++;
+    const u = r() * 2 - 1, th = r() * 6.2832, rr = Math.sqrt(1 - u * u);
+    const ux = rr * Math.cos(th), uy = u, uz = rr * Math.sin(th);
+    if (r() > beardAmt(ux, uy, uz)) continue;
+    const p = new THREE.Vector3(ux * HEADS[0] * (1 - .2 * smooth(0, 1, -uy)), uy * HEADS[1], uz * HEADS[2]);
+    const n = new THREE.Vector3(ux / HEADS[0], uy / HEADS[1], uz / HEADS[2]).normalize();
+    const down = smooth(-.3, -.95, uy), len = style === 'shaggybeard' ? .2 + r() * .1 : full ? .1 + .09 * down + r() * .03 : .05 + r() * .02;
+    const d = n.clone().multiplyScalar(.55).add(new THREE.Vector3(0, -1, .3).multiplyScalar(.45 + .3 * down)).add(new THREE.Vector3(r() - .5, r() - .5, r() - .5).multiplyScalar(.25));
+    out.push({ p: p.sub(n.clone().multiplyScalar(.03)), d: d.normalize(), len, k: .65 + r() * .55, skin: full ? 0 : .25 });
+  }
+  return out;
+}
+function clothMesh(prof, seg, folds, wide, deep, mat) {
+  const geo = new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(p[0], p[1])), seg), pa = geo.attributes.position;
+  for (let i = 0; i < pa.count; i++) {
+    let x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+    const a = Math.atan2(z, x), k = folds ? 1 + .05 * Math.sin(a * 8 + y * 1.6) * smooth(-1.1, -1.8, y) + .03 * Math.sin(a * 3 - y) * smooth(-1.1, -2, y) : 1;
+    pa.setXYZ(i, x * k * wide, y, z * k * deep);
+  }
+  geo.computeVertexNormals(); return new THREE.Mesh(geo, mat);
+}
+function buildBust(style, o) {
+  o = o || {};
+  const wild = /shaggy/.test(style) ? (/beard/.test(style) ? 2 : 1) : 0;
+  const base = style.replace('shaggy', '') || 'fade';
+  const skinC = TONES[o.tone || 0], hairC = o.gray ? 0x6f6a64 : HAIRS[o.hair || 0], r = rng((o.seed || 1) * 977 + 13);
+  const g = new THREE.Group();
+  const skin = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .58, metalness: 0, clearcoat: .12, clearcoatRoughness: .55, envMapIntensity: .8 });
+  g.add(new THREE.Mesh(sculptHead(skinC, hairC, wild === 2 ? 'beard' : base, wild), skin));
+  const flat = new THREE.MeshPhysicalMaterial({ color: skinC, roughness: .6, clearcoat: .1, clearcoatRoughness: .55, envMapIntensity: .8 });
+  const part = (geo, sc, pos, rot, mat) => { const m = new THREE.Mesh(geo, mat || flat); m.scale.set(...sc); m.position.set(...pos); if (rot) m.rotation.set(...rot); g.add(m); return m; };
+  part(new THREE.CylinderGeometry(.36, .42, 1, 32), [1, 1, 1], [0, -1.18, -.02]);
+  part(new THREE.SphereGeometry(1, 24, 20), [.1, .3, .2], [.8, -.05, -.04], [0, 0, .08]);
+  part(new THREE.SphereGeometry(1, 24, 20), [.1, .3, .2], [-.8, -.05, -.04], [0, 0, -.08]);
+  const eyeW = new THREE.MeshStandardMaterial({ color: 0xece6dc, roughness: .3 }), iris = new THREE.MeshStandardMaterial({ color: o.tone > 2 ? 0x1b120c : 0x3a2a1c, roughness: .25 });
+  [-1, 1].forEach(sx => {
+    part(new THREE.SphereGeometry(1, 20, 16), [.1, .062, .08], [sx * .3, .15, .8], [0, sx * -.25, 0], eyeW);
+    part(new THREE.SphereGeometry(1, 16, 12), [.048, .048, .03], [sx * .3 + sx * -.006, .15, .86], null, iris);
+    part(new THREE.SphereGeometry(1, 16, 12), [.17, .024, .035], [sx * .3, .3, .83], [0, sx * -.3, sx * .14], new THREE.MeshStandardMaterial({ color: hairC, roughness: .7 }));
+  });
+  part(new THREE.SphereGeometry(1, 20, 12), [.17, .028, .06], [0, -.515, .83], null, new THREE.MeshStandardMaterial({ color: skinC === TONES[4] ? 0xb57a6c : 0x7a4a3e, roughness: .5 }));
+  if (o.outfit === 'shirt') {
+    g.add(Object.assign(clothMesh([[.47, -1.0], [.9, -1.25], [1.35, -1.7], [1.5, -2.3], [1.46, -3.1], [0, -3.1]], 96, false, 1.18, .72, new THREE.MeshPhysicalMaterial({ color: 0x1b1b1f, roughness: .8, sheen: 1, sheenColor: new THREE.Color(0x4a4a55) })), {}));
+    const col = new THREE.Mesh(new THREE.TorusGeometry(.5, .05, 12, 64), new THREE.MeshStandardMaterial({ color: 0xd9d3c8, roughness: .7 })); col.rotation.x = Math.PI / 2; col.position.set(0, -1.0, .0); g.add(col);
+  } else {
+    g.add(clothMesh([[.46, -1.0], [.6, -1.16], [1.0, -1.45], [1.4, -1.9], [1.72, -2.4], [1.84, -2.9], [1.86, -3.15], [0, -3.15]], 112, true, 1.12, .8, new THREE.MeshPhysicalMaterial({ color: 0x15151a, roughness: .88, sheen: 1, sheenRoughness: .45, sheenColor: new THREE.Color(0x60606c), side: THREE.DoubleSide })));
+    const tr = new THREE.Mesh(new THREE.TorusGeometry(.49, .05, 12, 64), new THREE.MeshStandardMaterial({ color: 0xE02A1F, roughness: .5 })); tr.rotation.x = Math.PI / 2; tr.position.y = -1.0; g.add(tr);
+  }
+  g.add(strandsMesh(hairList(base, wild, r), hairC, skinC));
+  if (/beard/.test(style) || wild === 2) g.add(strandsMesh(beardList(wild === 2 ? 'shaggybeard' : style, r), hairC, skinC));
+  return g;
+}
+
+function fit(obj, size) {
+  obj.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(obj), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  const k = size / Math.max(s.x, s.y);
+  const inner = new THREE.Group(); inner.add(obj); obj.position.sub(c); inner.scale.setScalar(k);
+  const spin = new THREE.Group(); spin.add(inner); const root = new THREE.Group(); root.add(spin);
+  return { root, spin, src: obj };
+}
+function makeObject(kind, opt) {
+  if (kind === 'razor') return buildRazor();
+  if (kind === 'scissors') return buildScissors();
+  if (kind === 'brush') return buildBrush();
+  if (kind === 'tin') return buildTin(opt && opt.label, opt && opt.c);
+  if (kind === 'bottle' || kind === 'tall') return buildBottle(kind, opt.label, opt.c);
+  return buildBust(kind, opt);
+}
+
+/* ---------- 3D: render de miniaturas (galería, equipo, productos) ---------- */
+function renderThumbJob(job) {
+  const W = 560, H = 700;
+  const sc = new THREE.Scene(); sc.environment = envTex; addLights(sc, job.rim);
+  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 60); cam.position.set(0, .1, 12); cam.lookAt(0, 0, 0);
+  const o = makeObject(job.kind, job.opt);
+  const f = fit(o, job.size || 4.1);
+  f.root.position.set(0, job.y || 0, 0);
+  f.spin.rotation.set(job.rx || 0, job.ry || 0, 0); f.root.rotation.z = job.rz || 0;
+  if (o.userData.setOpen) o.userData.setOpen(job.open == null ? 1 : job.open);
+  sc.add(f.root);
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+  renderer.render(sc, cam);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  const rimC = job.rim === 'red' ? '78,16,10' : '46,64,74';
+  const gr = x.createRadialGradient(W * .5, H * .45, 10, W * .5, H * .5, H * .75);
+  gr.addColorStop(0, `rgba(${rimC},1)`); gr.addColorStop(.6, '#150f0d'); gr.addColorStop(1, '#070605');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  x.drawImage(renderer.domElement, 0, 0, W, H);
+  sc.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); });
+  return cv.toDataURL('image/jpeg', .9);
+}
+function thumbJobs() {
+  const jobs = [];
+  GALLERY.forEach(g => jobs.push(g.bust ? { key: g.id, kind: g.bust, opt: g.o, rim: g.rim, ry: g.id === 'g-pompa' ? -.42 : .42, rx: .04, size: 4.4, y: -.15 } : { key: g.id, kind: g.tool, rim: g.rim, size: g.tool === 'brush' ? 4.2 : 4.9, rz: g.tool === 'brush' ? 0 : -.5, ry: g.tool === 'brush' ? .5 : .3, rx: g.tool === 'brush' ? .1 : .25, open: .85 }));
+  BARBERS.forEach((b, i) => jobs.push({ key: 't-' + b.id, kind: b.bust, opt: b.o, rim: i === 1 ? 'steel' : 'red', ry: [.4, -.4, .35][i], rx: .04, size: 4.5, y: -.15 }));
+  PRODUCTS.forEach((p, i) => jobs.push({ key: 'p-' + p.id, kind: p.shape, opt: { label: p.label, c: p.c }, rim: i % 2 ? 'steel' : 'red', ry: [.5, -.45, .4, -.35][i], rx: p.shape === 'tin' ? .55 : .05, size: p.shape === 'tin' ? 3.6 : 4.3 }));
+  BA.forEach((b, i) => { ['before', 'after'].forEach(k => jobs.push({ key: `ba-${b.id}-${k}`, kind: b[k], opt: Object.assign({}, b.o), rim: i === 1 ? 'steel' : 'red', ry: .3, rx: .04, size: 4.4, y: -.15 })); });
+  return jobs;
+}
+
+/* ---------- 3D: escena principal ---------- */
+function ensureTool(key) {
+  if (tools[key]) return tools[key];
+  let o;
+  if (key === 'tin') o = buildTin('POMADA', 0xE02A1F); else o = makeObject(key);
+  const f = fit(o, NORM); f.root.visible = false; stage.add(f.root);
+  tools[key] = { key, root: f.root, spin: f.spin, src: o, pop: { v: 0 }, open: { v: 1 } };
+  return tools[key];
+}
+function showTool(key, instant) {
+  if (!glOK) return;
+  const next = ensureTool(key), old = tools[curTool];
+  curTool = key;
+  next.root.visible = true;
+  if (instant || reduce || !hasGSAP) { next.pop.v = 1; Object.values(tools).forEach(t => { if (t !== next) { t.pop.v = 0; t.root.visible = false; } }); return; }
+  gsap.killTweensOf(next.pop);
+  gsap.to(next.pop, { v: 1, duration: 1, ease: 'back.out(1.5)', delay: .1 });
+  next.spinBoost = { v: -1.4 }; gsap.to(next.spinBoost, { v: 0, duration: 1.5, ease: 'expo.out' });
+  Object.values(tools).forEach(t => { if (t !== next && t.root.visible) gsap.to(t.pop, { v: 0, duration: .35, ease: 'power2.in', onComplete: () => { if (curTool !== t.key) t.root.visible = false; } }); });
+}
+function resizeGL() {
+  if (!glOK) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+const POSES = {
+  hero: { d: { nx: .4, ny: .06, s: .84, rotZ: -.42, tilt: 0 }, m: { nx: 0, ny: .5, s: .72, rotZ: -.35, tilt: 0 } },
+  manifest: { d: { nx: .62, ny: .1, s: .6, rotZ: -1.1, tilt: .1 }, m: { nx: 0, ny: .5, s: .55, rotZ: -.9, tilt: .1 } },
+  svc: { d: { nx: -.02, ny: 0, s: .5, rotZ: -.25, tilt: .12 }, m: { nx: 0, ny: .17, s: .62, rotZ: -.2, tilt: .12 } }
+};
+let poseName = 'hero';
+function goTo(name, instant) {
+  poseName = name;
+  const t = POSES[name][isMobile() ? 'm' : 'd'];
+  if (!hasGSAP || instant || reduce) Object.assign(state, t);
+  else gsap.to(state, Object.assign({ duration: 1.5, ease: 'power3.inOut', overwrite: 'auto' }, t));
+  if (name === 'svc') showTool(SERVICES[svcSel].obj); else if (curTool !== 'razor' ) showTool('razor');
+}
+let last = 0, lastY = 0;
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (!glOK) return;
+  if (queue.length) { runQueue(); return; }
+  const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+  const y = scrollY, lim = $('#equipo').offsetTop - innerHeight * .4;
+  if (y > lim) return;
+  scrollSpin += (y - lastY) * .006; lastY = y; scrollSpin *= .9;
+  if (!dragging) dragVel *= .94;
+  dragAcc += dragVel;
+  smx += (mx - smx) * .06; smy += (my - smy) * .06;
+  const visH = 2 * Math.tan(view.fov * Math.PI / 360) * view.camZ, visW = visH * camera.aspect;
+  const wx = state.nx * visW / 2, wy = state.ny * visH / 2, k = Math.min(state.s * visH, visW * .86) / NORM;
+  const sway = reduce ? 0 : Math.sin(t * .0006) * .35;
+  Object.values(tools).forEach(o => {
+    if (!o.root.visible) return;
+    o.root.position.set(wx, wy + (reduce ? 0 : Math.sin(t * .001) * .05), 0);
+    o.root.scale.setScalar(k * Math.max(o.pop.v, .0001));
+    o.root.rotation.z = state.rotZ;
+    const isFlat = o.key === 'razor' || o.key === 'scissors';
+    o.spin.rotation.y = (isFlat ? sway * .8 : sway * 2 + t * .0003) + dragAcc + scrollSpin + (o.spinBoost ? o.spinBoost.v * Math.PI : 0) + smx * .25;
+    o.spin.rotation.x = state.tilt + (o.key === 'tin' ? .5 : 0) + smy * .12 + (isFlat ? .12 : 0);
+    if (o.key === 'razor') o.src.userData.setOpen(o.open.v);
+    if (o.key === 'scissors') o.src.userData.setOpen(reduce ? .5 : .5 + Math.sin(t * .0016) * .5 * Math.max(0, Math.sin(t * .0004) + .2));
+  });
+  if (glint) { const ph = reduce ? 0 : ((t * .00014) % 1), on = Math.sin(Math.min(1, ph / .45) * Math.PI) * (ph < .45 ? 1 : 0);
+    glint.position.set(wx + (-1 + 2 * Math.min(1, ph / .45)) * visW * .5, wy + visH * .08, 3.2); glint.intensity = on * 55; }
+  halo.position.set(wx, wy, -3); const hs = Math.min(state.s * visH, visW * .86) * 2.2; halo.scale.set(hs, hs, 1);
+  const pa = dust.geometry.attributes.position, sp = dust.userData.spd;
+  for (let i = 0; i < pa.count; i++) { let yy = pa.getY(i) + sp[i] * dt * (reduce ? 0 : 1); if (yy > 4.6) yy = -4.6; pa.setY(i, yy); }
+  pa.needsUpdate = true; dust.position.x = -smx * .5; dust.position.y = y * .0007;
+  camera.position.x = smx * .35; camera.position.y = -smy * .2; camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
+function runQueue() {
+  const job = queue.shift();
+  try { thumbs[job.key] = renderThumbJob(job); applyThumb(job.key); } catch (e) { console.warn('thumb', job.key, e); }
+  if (!queue.length) { resizeGL(); }
+}
+function applyThumb(key) {
+  $$(`[data-th="${key}"]`).forEach(el => { el.classList.remove('sk'); el.innerHTML = `<img src="${thumbs[key]}" alt="${el.dataset.alt || ''}" width="560" height="700">`; });
+}
+
+/* ---------- UI: servicios ---------- */
+function renderServices() {
+  $('#sitems').innerHTML = SERVICES.map((s, i) => `<li><button type="button" class="s-item" data-i="${i}" aria-pressed="${i === svcSel}"><span class="t">${s.name}</span><span class="p">${cop(s.price)}</span></button></li>`).join('');
+}
+function renderSvcPanel() {
+  const s = SERVICES[svcSel];
+  $('#spanel').innerHTML = `<h3>${s.name}</h3><p>${s.desc}</p><ul class="inc">${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>
+  <div class="meta"><span class="pr">${cop(s.price)}</span><span class="du">${s.min} min</span></div>
+  <button type="button" class="btn btn-red" data-book="${s.id}" data-magnetic style="width:100%"><span>Reservar este servicio</span></button>`;
+  $$('[data-magnetic]', $('#spanel')).forEach(bindMagnetic);
+}
+function selectService(i) {
+  if (i === svcSel && $$('.s-item.x').length === 0 && $('#spanel').innerHTML) { }
+  svcSel = i;
+  $$('.s-item').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  renderSvcPanel();
+  if (poseName === 'svc') showTool(SERVICES[i].obj);
+}
+
+/* ---------- UI: equipo, galería, productos ---------- */
+function ph(key, alt) { return thumbs[key] ? `<div data-th="${key}" data-alt="${alt}" style="width:100%;height:100%"><img src="${thumbs[key]}" alt="${alt}" width="560" height="700"></div>` : `<div class="sk" data-th="${key}" data-alt="${alt}" style="width:100%;height:100%"></div>`; }
+function renderTeam() {
+  $('#team').innerHTML = BARBERS.map(b => `<li class="tcard"><div class="tphoto">${ph('t-' + b.id, b.name + ', barbero')}</div>
+    <div class="tinfo"><h3>${b.name}</h3><span class="role">${b.role}</span><p>${b.bio}</p><button type="button" class="btn btn-line btn-sm" data-barber="${b.id}">Reservar con ${b.name.split(' ')[0]}</button></div></li>`).join('');
+}
+function renderGallery() {
+  $('#gal').innerHTML = GALLERY.map(g => `<button type="button" class="gitem" data-g="${g.id}" data-tag="${g.tag}" aria-label="Ampliar ${g.t}">${ph(g.id, g.t)}<span class="cap">${g.t}</span><span class="more" aria-hidden="true">Ver y reservar</span></button>`).join('') +
+    `<label class="gitem up" data-tag="mias"><span><b>Añade tus fotos</b>Arrastra o elige imágenes para ver cómo quedarían aquí</span><input type="file" accept="image/*" multiple id="upfile"></label>`;
+}
+function renderProducts() {
+  $('#pgrid').innerHTML = PRODUCTS.map(p => `<li class="pcard"><div class="pimg">${ph('p-' + p.id, p.name)}</div>
+    <div class="pinfo"><div><h3>${p.name}</h3><p>${p.note}</p></div><span class="pr">${cop(p.price)}</span></div>
+    <button type="button" class="addp" data-add="${p.id}">Añadir a la bolsa</button></li>`).join('');
+}
+
+/* ---------- Bolsa ---------- */
+const drawer = $('#drawer'), veil = $('#veil');
+let lastFocus = null;
+function openDrawer() { lastFocus = document.activeElement; renderCart(); drawer.classList.add('on'); veil.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#dclose').focus(), 60); document.body.style.overflow = 'hidden'; }
+function closeDrawer() { drawer.classList.remove('on'); veil.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+const prod = id => PRODUCTS.find(p => p.id === id);
+function updateCount(bump) { const n = cart.reduce((s, i) => s + i.qty, 0), c = $('#count'); c.textContent = n; c.setAttribute('aria-label', `${n} ${n === 1 ? 'artículo' : 'artículos'}`); if (bump) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } }
+function addToCart(id) { const ex = cart.find(i => i.id === id); if (ex) ex.qty++; else cart.push({ id, qty: 1 }); saveCart(); updateCount(true); toast(`${prod(id).name} está en tu bolsa`); if (drawer.classList.contains('on')) renderCart(); }
+function renderCart() {
+  const body = $('#dbody'), foot = $('#dfoot');
+  if (!cart.length) { body.innerHTML = `<div class="empty"><p>Tu bolsa está vacía. Elige un producto y quedará aquí hasta que termines.</p><a class="btn btn-red" href="#productos" id="emptygo"><span>Ver productos</span></a></div>`; foot.innerHTML = ''; $('#emptygo').addEventListener('click', closeDrawer); return; }
+  body.innerHTML = cart.map((i, idx) => { const p = prod(i.id); return `<div class="li"><div class="ph">${thumbs['p-' + p.id] ? `<img src="${thumbs['p-' + p.id]}" alt="">` : ''}</div><div><h3>${p.name}</h3><p>${p.note}</p><div class="qty"><button type="button" data-q="-1" data-idx="${idx}" aria-label="Quitar una unidad de ${p.name}">−</button><span>${i.qty}</span><button type="button" data-q="1" data-idx="${idx}" aria-label="Añadir una unidad de ${p.name}">+</button></div></div><div>${cop(p.price * i.qty)}</div></div>`; }).join('');
+  const t = cart.reduce((s, i) => s + prod(i.id).price * i.qty, 0);
+  foot.innerHTML = `<div class="sub"><span>Subtotal</span><b>${cop(t)}</b></div><button type="button" class="btn btn-red" id="gopay"><span>Pagar en la barbería</span></button><p class="demo" style="margin:0">Demostración: aquí no se cobra nada. En la tienda real, el pedido se confirma por WhatsApp.</p>`;
+  $('#gopay').addEventListener('click', () => { cart = []; saveCart(); updateCount(); closeDrawer(); toast('Pedido de prueba registrado. No se cobró nada.'); });
+}
+$('#dbody').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const it = cart[+b.dataset.idx]; it.qty += +b.dataset.q; if (it.qty <= 0) cart.splice(+b.dataset.idx, 1); saveCart(); updateCount(); renderCart(); const nb = $(`[data-idx="${Math.min(+b.dataset.idx, cart.length - 1)}"][data-q="${b.dataset.q}"]`, drawer); if (nb) nb.focus(); else $('#dclose').focus(); });
+$('#bagbtn').addEventListener('click', openDrawer); $('#footbag').addEventListener('click', openDrawer);
+$('#dclose').addEventListener('click', closeDrawer); veil.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawer.classList.contains('on')) closeDrawer();
+  if (e.key === 'Tab' && drawer.classList.contains('on')) { const f = $$('button,a[href]', drawer).filter(x => x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+
+/* ---------- Reservas ---------- */
+const DOW = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function days() { const out = [], now = new Date(); for (let i = 0; out.length < 14; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); out.push({ d, iso: iso(d), closed: d.getDay() === 0 }); } return out; }
+function times() { const out = []; for (let m = 10 * 60; m <= 19 * 60 + 15; m += 45) out.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`); return out; }
+function hash(s) { let x = 7; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0; return x; }
+const taken = (date, bid, time) => hash(`${date}|${bid}|${time}`) % 100 < 38;
+function pastToday(date, time) { const now = new Date(); if (date !== iso(now)) return false; const [h, m] = time.split(':').map(Number); return h * 60 + m < now.getHours() * 60 + now.getMinutes() + 30; }
+function freeBarber(date, time) { if (B.barber !== 'any') return taken(date, B.barber, time) ? null : B.barber; const f = BARBERS.find(b => !taken(date, b.id, time)); return f ? f.id : null; }
+function slotOpen(date, time) { return !pastToday(date, time) && !!freeBarber(date, time); }
+const svcB = () => SERVICES.find(s => s.id === B.service);
+const barberName = id => id === 'any' ? 'Primer barbero libre' : BARBERS.find(b => b.id === id).name;
+function fmtDate(isoS) { const [y, m, d] = isoS.split('-').map(Number), dt = new Date(y, m - 1, d); return `${DOW[dt.getDay()]} ${d} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m - 1]}`; }
+
+function renderBooking(focusSel) {
+  const g = $('#bookgrid');
+  if (B.done) {
+    const b = B.done;
+    g.innerHTML = `<div class="done" style="grid-column:1/-1"><p class="code" aria-label="Código de reserva">${b.code}</p><h3>Silla reservada, ${b.name.split(' ')[0]}.</h3>
+      <dl><div><dt>Servicio</dt><dd>${b.service}</dd></div><div><dt>Barbero</dt><dd>${b.barber}</dd></div><div><dt>Cuándo</dt><dd>${fmtDate(b.date)}, ${b.time}</dd></div><div><dt>Total en la barbería</dt><dd>${cop(b.price)}</dd></div></dl>
+      <p class="demo">Esta es una reserva de demostración: no se envió ningún aviso a la barbería. En la versión real recibirías confirmación por WhatsApp.</p>
+      <div class="row"><button type="button" class="btn btn-red" id="copysum"><span>Copiar resumen</span></button><button type="button" class="btn btn-line" id="newbook">Hacer otra reserva</button></div></div>`;
+    return;
+  }
+  const D = days(), T = times();
+  const e = B.errors;
+  const timesHTML = B.date ? T.map(t => { const open = slotOpen(B.date, t); return `<label class="slot"><input type="radio" name="time" value="${t}" ${B.time === t ? 'checked' : ''} ${open ? '' : 'disabled'}><span class="sb">${t}</span></label>`; }).join('') : '';
+  const ok = { s: !!B.service, b: !!B.barber, d: !!(B.date && B.time), p: !!(B.name && B.phone && B.email) };
+  g.innerHTML = `<div class="steps">
+    <fieldset class="stepc ${ok.s ? 'ok' : ''}" style="border:0;border-top:1px solid var(--line)"><legend class="sr">Servicio</legend><div class="sh"><span class="sn">1</span><h3>Servicio</h3></div>
+      <div class="opts">${SERVICES.map(s => `<label class="opt"><input type="radio" name="service" value="${s.id}" ${B.service === s.id ? 'checked' : ''}><span class="ob"><span class="on">${s.name}</span><span class="os">${cop(s.price)}, ${s.min} min</span></span></label>`).join('')}</div></fieldset>
+    <fieldset class="stepc ${ok.b ? 'ok' : ''}" style="border:0;border-top:1px solid var(--line)"><legend class="sr">Barbero</legend><div class="sh"><span class="sn">2</span><h3>Barbero</h3></div>
+      <div class="opts"><label class="opt"><input type="radio" name="barber" value="any" ${B.barber === 'any' ? 'checked' : ''}><span class="ob"><span class="on">El primero libre</span><span class="os">Más horarios disponibles</span></span></label>
+      ${BARBERS.map(b => `<label class="opt"><input type="radio" name="barber" value="${b.id}" ${B.barber === b.id ? 'checked' : ''}><span class="ob"><span class="on">${b.name}</span><span class="os">${b.role}</span></span></label>`).join('')}</div></fieldset>
+    <fieldset class="stepc ${ok.d ? 'ok' : ''}" style="border:0;border-top:1px solid var(--line)"><legend class="sr">Fecha y hora</legend><div class="sh"><span class="sn">3</span><h3>Fecha y hora</h3></div>
+      <div class="days" role="radiogroup" aria-label="Día">${D.map(x => `<label class="day"><input type="radio" name="date" value="${x.iso}" ${B.date === x.iso ? 'checked' : ''} ${x.closed ? 'disabled' : ''}><span class="db"><span class="dw">${DOW[x.d.getDay()]}</span><span class="dn">${x.d.getDate()}</span><span class="dw">${MON[x.d.getMonth()]}</span></span></label>`).join('')}</div>
+      ${B.date ? `<div class="slots" role="radiogroup" aria-label="Hora">${timesHTML}</div>${e.time ? `<p class="err" role="alert">${e.time}</p>` : ''}` : `<p class="note">Elige un día para ver las horas libres. Los domingos no abrimos.</p>`}</fieldset>
+    <fieldset class="stepc ${ok.p ? 'ok' : ''}" style="border:0;border-top:1px solid var(--line)"><legend class="sr">Tus datos</legend><div class="sh"><span class="sn">4</span><h3>Tus datos</h3></div>
+      <div class="fields">
+        <div class="field full"><label for="b-name">Nombre completo</label><input id="b-name" name="name" autocomplete="name" value="${B.name.replace(/"/g, '&quot;')}" aria-describedby="e-name" ${e.name ? 'aria-invalid="true"' : ''}><span class="err" id="e-name">${e.name || ''}</span></div>
+        <div class="field"><label for="b-phone">Celular</label><input id="b-phone" name="phone" inputmode="tel" autocomplete="tel" value="${B.phone.replace(/"/g, '&quot;')}" aria-describedby="e-phone" ${e.phone ? 'aria-invalid="true"' : ''}><span class="err" id="e-phone">${e.phone || ''}</span></div>
+        <div class="field"><label for="b-email">Correo electrónico</label><input id="b-email" name="email" type="email" autocomplete="email" value="${B.email.replace(/"/g, '&quot;')}" aria-describedby="e-email" ${e.email ? 'aria-invalid="true"' : ''}><span class="err" id="e-email">${e.email || ''}</span></div>
+      </div></fieldset></div>
+    <aside class="summary" aria-label="Resumen de tu reserva"><h3>Tu reserva</h3>
+      <dl><div><dt>Servicio</dt><dd>${svcB().name}</dd></div><div><dt>Barbero</dt><dd>${barberName(B.barber)}</dd></div><div><dt>Día</dt><dd class="${B.date ? '' : 'none'}">${B.date ? fmtDate(B.date) : 'Sin elegir'}</dd></div><div><dt>Hora</dt><dd class="${B.time ? '' : 'none'}">${B.time || 'Sin elegir'}</dd></div><div><dt>Duración</dt><dd>${svcB().min} min</dd></div></dl>
+      <div class="total"><span>Pagas en la barbería</span><b>${cop(svcB().price)}</b></div>
+      <button type="button" class="btn btn-red" id="confirm"><span>Confirmar reserva</span></button>
+      <p class="demo">Demostración: no se envía ninguna reserva real.</p></aside>`;
+  if (focusSel) { const el = $(focusSel, g); if (el) { el.focus(); if (['text', 'tel'].includes(el.type)) { const v = el.value; el.setSelectionRange(v.length, v.length); } } }
+  $$('[data-magnetic]', g).forEach(bindMagnetic);
+}
+function setBook(patch, focusSel) { Object.assign(B, patch); if (B.date && B.time && !slotOpen(B.date, B.time)) B.time = null; renderBooking(focusSel); }
+$('#bookgrid').addEventListener('change', e => {
+  const n = e.target.name; if (!n) return;
+  if (n === 'service') setBook({ service: e.target.value, errors: {} }, 'input[name="service"]:checked');
+  if (n === 'barber') setBook({ barber: e.target.value, errors: {} }, 'input[name="barber"]:checked');
+  if (n === 'date') setBook({ date: e.target.value, time: null, errors: {} }, 'input[name="date"]:checked');
+  if (n === 'time') setBook({ time: e.target.value, errors: {} }, 'input[name="time"]:checked');
+});
+$('#bookgrid').addEventListener('input', e => { if (['name', 'phone', 'email'].includes(e.target.name)) { B[e.target.name] = e.target.value; const st = e.target.closest('.stepc'); if (st) st.classList.toggle('ok', !!(B.name && B.phone && B.email)); } });
+function confirmBooking() {
+  const err = {}, digits = B.phone.replace(/\D/g, '');
+  if (!B.date) err.time = 'Elige un día y una hora para tu cita.'; else if (!B.time) err.time = 'Elige una hora libre.';
+  if (B.name.trim().length < 3) err.name = 'Escribe tu nombre completo.';
+  if (digits.length < 7) err.phone = 'Escribe un celular válido, por ejemplo 300 123 4567.';
+  if (!/^\S+@\S+\.\S+$/.test(B.email.trim())) err.email = 'Escribe un correo válido, por ejemplo nombre@correo.com.';
+  B.errors = err;
+  if (Object.keys(err).length) { renderBooking(); const first = err.time ? $('.slots input,.day input:checked', $('#bookgrid')) : $(err.name ? '#b-name' : err.phone ? '#b-phone' : '#b-email'); if (first) first.focus(); const t = $('.stepc.ok ~ .stepc,.stepc', $('#bookgrid')); return; }
+  const bid = freeBarber(B.date, B.time);
+  const code = 'FN-' + (hash(B.name + B.date + B.time) % 9000 + 1000);
+  B.done = { code, name: B.name.trim(), service: svcB().name, barber: barberName(bid), date: B.date, time: B.time, price: svcB().price };
+  try { localStorage.setItem('filo-cita', JSON.stringify(B.done)); } catch (e) {}
+  renderBooking(); $('#reservas').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => { const h = $('.done h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }, 400);
+}
+function goBook(patch) { Object.assign(B, patch, { errors: {}, done: null }); if (B.date && B.time && !slotOpen(B.date, B.time)) B.time = null; renderBooking(); $('#reservas').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+
+/* ---------- Eventos globales ---------- */
+document.addEventListener('click', e => {
+  const it = e.target.closest('.s-item'); if (it) { selectService(+it.dataset.i); return; }
+  const bk = e.target.closest('[data-book]'); if (bk) { goBook({ service: bk.dataset.book }); return; }
+  const bb = e.target.closest('[data-barber]'); if (bb) { goBook({ barber: bb.dataset.barber }); return; }
+  const ad = e.target.closest('[data-add]'); if (ad) { addToCart(ad.dataset.add); return; }
+  if (e.target.closest('#confirm')) { confirmBooking(); return; }
+  if (e.target.closest('#newbook')) { Object.assign(B, { done: null, date: null, time: null, errors: {} }); renderBooking(); return; }
+  if (e.target.closest('#copysum')) { const b = B.done; const txt = `Filo Negro, reserva ${b.code}: ${b.service} con ${b.barber}, ${fmtDate(b.date)} a las ${b.time}.`; try { navigator.clipboard.writeText(txt).then(() => toast('Resumen copiado'), () => toast(txt)); } catch (er) { toast(txt); } return; }
+  const gi = e.target.closest('.gitem[data-g]'); if (gi) { const g = GALLERY.find(x => x.id === gi.dataset.g); openLb(thumbs[g.id], g.t, g.svc); return; }
+  const um = e.target.closest('.gitem[data-url]'); if (um) { openLb(um.dataset.url, 'Tu foto'); return; }
+  const f = e.target.closest('#filters .chip'); if (f) { $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === f)); const v = f.dataset.f; $$('#gal .gitem').forEach(x => { x.hidden = !(v === 'all' || x.dataset.tag === v || x.classList.contains('up')); }); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } }
+});
+$('#sitems').addEventListener('keydown', e => { if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); const d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1; const n = (svcSel + d + SERVICES.length) % SERVICES.length; selectService(n); $$('.s-item')[n].focus(); });
+const lb = $('#lb');
+let lbSvc = null;
+function openLb(src, t, svc) {
+  if (!src) return; $('#lbimg').src = src; $('#lbimg').alt = t; $('#lbt').textContent = t;
+  const sv = svc && SERVICES.find(x => x.id === svc); lbSvc = sv ? sv.id : null;
+  $('#lbs').textContent = sv ? `${sv.name} · ${cop(sv.price)} · ${sv.min} min` : '';
+  $('#lbr').hidden = !sv;
+  try { lb.showModal(); } catch (e) {}
+}
+$('#lbr').addEventListener('click', () => { const id = lbSvc; lb.close(); if (id) goBook({ service: id }); });
+$('#lbx').addEventListener('click', () => lb.close()); lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+document.addEventListener('change', e => {
+  if (e.target.id !== 'upfile') return;
+  const up = e.target.closest('.up'); let n = 0;
+  Array.from(e.target.files).filter(f => f.type.startsWith('image/')).forEach(f => {
+    const url = URL.createObjectURL(f); n++;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gitem'; b.dataset.tag = 'mias'; b.dataset.url = url; b.setAttribute('aria-label', 'Ampliar tu foto');
+    b.innerHTML = `<img src="${url}" alt="Foto subida por ti"><span class="cap">Tu foto</span>`; up.parentNode.insertBefore(b, up);
+  });
+  if (n) toast(`${n} ${n === 1 ? 'foto añadida' : 'fotos añadidas'} (solo en esta visita)`);
+  e.target.value = '';
+});
+
+/* ---------- Cursor, magnético, drag ---------- */
+const cur = $('#cursor'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+function bindMagnetic(el) {
+  if (!el || !fine || reduce || !hasGSAP || el._mag) return; el._mag = true;
+  const xt = gsap.quickTo(el, 'x', { duration: .5, ease: 'power3' }), yt = gsap.quickTo(el, 'y', { duration: .5, ease: 'power3' });
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); xt((e.clientX - r.left - r.width / 2) * .2); yt((e.clientY - r.top - r.height / 2) * .28); });
+  el.addEventListener('pointerleave', () => { xt(0); yt(0); });
+}
+if (fine) {
+  let cx = 0, cy = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY; cur.classList.add('show');
+    const t = e.target.closest && e.target.closest('[data-cursor],a,button,label.opt,label.slot,label.day');
+    const mode = t ? (t.dataset.cursor || 'big') : '';
+    cur.classList.toggle('drag', mode === 'drag'); cur.classList.toggle('big', !!t && mode !== 'drag'); cur.textContent = mode === 'drag' ? 'Girar' : '';
+    mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+  });
+  document.addEventListener('pointerleave', () => cur.classList.remove('show'));
+  (function loop() { cx += (tx - cx) * .22; cy += (ty - cy) * .22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+}
+const stageEl = $('#stage'); let lastX = 0;
+stageEl.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; dragVel = 0; stageEl.setPointerCapture(e.pointerId); });
+stageEl.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; dragVel = dx * .012; dragAcc += dx * .008; });
+['pointerup', 'pointercancel'].forEach(ev => stageEl.addEventListener(ev, () => { dragging = false; }));
+
+/* ---------- Arranque ---------- */
+const nav = $('#nav'), prog = $('#progress');
+function onScroll() { nav.classList.toggle('solid', scrollY > 40); const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+
+/* ---------- Antes / después ---------- */
+let baSel = 0;
+function renderBA() {
+  const c = BA[baSel], sv = SERVICES.find(x => x.id === c.svc);
+  $('#ba').innerHTML = `<div class="layer">${ph(`ba-${c.id}-before`, 'Antes: ' + c.name)}</div><div class="layer after">${ph(`ba-${c.id}-after`, 'Después: ' + c.name)}</div>
+    <span class="tagb l">Antes</span><span class="tagb r">Después</span><span class="line"></span>
+    <input type="range" min="0" max="100" step="1" value="50" id="barange" aria-label="Comparar antes y después de ${c.name}"><span class="knob" aria-hidden="true">‹›</span>`;
+  $('#ba').style.setProperty('--p', 50);
+  $('#bainfo').innerHTML = `<div class="ba-tabs" role="group" aria-label="Elegir cliente">${BA.map((x, i) => `<button type="button" class="chip" data-ba="${i}" aria-pressed="${i === baSel}">${x.name}</button>`).join('')}</div>
+    <h3>${c.what}</h3><p class="what">${sv.desc}</p>
+    <div class="ba-meta"><span><b>${sv.name}</b></span><span>${cop(sv.price)}</span><span>${sv.min} min</span></div>
+    <button type="button" class="btn btn-red" data-book="${sv.id}"><span>Reservar este servicio</span></button>`;
+}
+document.addEventListener('input', e => { if (e.target.id === 'barange') $('#ba').style.setProperty('--p', e.target.value); });
+document.addEventListener('click', e => { const t = e.target.closest('[data-ba]'); if (t) { baSel = +t.dataset.ba; renderBA(); } });
+
+const VOICES = [
+  { i: 0, q: 'Llegué con la melena hecha un desastre y salí con un fade limpio. Me explicaron cada decisión antes de tocar la máquina.', s: 'Ritual completo' },
+  { i: 1, q: 'El pompadour me dura todo el día. Mateo no tiene prisa: te dedica la hora entera y se nota en el acabado.', s: 'Corte de autor' },
+  { i: 2, q: 'Hacía años que no me afeitaba a navaja. La toalla caliente y la línea de la barba valen cada peso.', s: 'Barba esculpida' }
+];
+function renderVoices() {
+  $('#voices').innerHTML = VOICES.map(v => { const c = BA[v.i]; return `<li class="voice"><q>${v.q}</q><div class="who"><span class="av">${ph(`ba-${c.id}-after`, '')}</span><div><b>${c.name}</b><span class="s">${v.s}</span></div></div></li>`; }).join('');
+}
+(function () { const st = $('#stick'), hero = $('#inicio'), bk = $('#reservas'); let a = false, b = false; const upd = () => st.classList.toggle('on', !a && !b);
+  new IntersectionObserver(es => { a = es[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(es => { b = es[0].isIntersecting; upd(); }).observe(bk); })();
+renderServices(); renderSvcPanel(); renderTeam(); renderGallery(); renderBA(); renderVoices();
+
+(function () {
+  const btn = $('#menubtn'), menu = $('#menu'); if (!btn || !menu) return;
+  const set = o => { menu.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); document.body.style.overflow = o ? 'hidden' : ''; menu.toggleAttribute('inert', !o); if (o) menu.querySelector('a').focus(); };
+  menu.setAttribute('inert', '');
+  btn.addEventListener('click', () => set(!menu.classList.contains('on')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('on')) { set(false); btn.focus(); } });
+  matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) set(false); });
+  const links = $$('.nl, #menu a:not(.btn)'), secs = ['servicios', 'equipo', 'galeria', 'resultados', 'productos', 'casa'].map(id => document.getElementById(id)).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(x => io.observe(x));
+})();
+ renderProducts(); renderBooking(); updateCount();
+$$('[data-magnetic]').forEach(bindMagnetic);
+
+glOK = initGL();
+if (glOK) {
+  resizeGL();
+  showTool('razor', true);
+  tools.razor.open.v = reduce ? 1 : 0;
+  ensureTool('scissors'); ensureTool('brush'); ensureTool('tin');
+  thumbJobs().forEach(j => queue.push(j));
+  requestAnimationFrame(frame);
+  addEventListener('resize', () => { resizeGL(); goTo(poseName, true); });
+} else {
+  document.documentElement.classList.add('no-gl');
+  $$('[data-th]').forEach(el => { el.classList.remove('sk'); el.style.background = 'linear-gradient(160deg,#2a0f0c,#0b0a09)'; });
+}
+
+/* Manifiesto: palabras que se encienden con el scroll */
+(function () {
+  const p = $('#big'), txt = p.textContent.trim(), words = txt.split(/\s+/);
+  const hot = new Set(['bien:', 'bien', 'filo,', 'filo']);
+  p.setAttribute('aria-label', txt);
+  p.innerHTML = words.map(w => `<span class="w${hot.has(w.toLowerCase()) ? ' hot' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+  if (!hasGSAP || reduce) { $$('.w', p).forEach(w => w.style.opacity = 1); return; }
+  gsap.to($$('.w', p), { opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 42%', scrub: .6 } });
+})();
+
+if (hasGSAP) {
+  goTo('hero', true);
+  ['hero:#inicio', 'manifest:#manifiesto', 'svc:#servicios'].forEach(s => {
+    const [name, id] = s.split(':');
+    ScrollTrigger.create({ trigger: $(id), start: 'top 58%', end: 'bottom 58%', onToggle: self => { if (self.isActive) goTo(name); } });
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+  /* Entradas por sección (títulos con corte) */
+  if (!reduce) {
+    $$('.sec-head .h2, .words span').forEach(h => gsap.from(h, { yPercent: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+  }
+  /* Intro cinematográfica: barras, titular, navaja que se abre */
+  if (!reduce) {
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    gsap.set('[data-in]', { opacity: 0, y: 24 });
+    gsap.set('.ln > span', { yPercent: 115, skewY: 6 });
+    tl.to('.bars i:first-child', { yPercent: -101, duration: 1.4, ease: 'expo.inOut' }, .2)
+      .to('.bars i:last-child', { yPercent: 101, duration: 1.4, ease: 'expo.inOut' }, .2)
+      .to('.ln > span', { yPercent: 0, skewY: 0, duration: 1.3, stagger: .14 }, .9)
+      .to('[data-in]', { opacity: 1, y: 0, duration: 1, stagger: .12 }, 1.5)
+      .from('.nav', { opacity: 0, y: -16, duration: 1 }, 1.4);
+    if (glOK) {
+      const rz = state.rotZ; state.rotZ = rz - .9; state.s *= .8;
+      tl.to(tools.razor.open, { v: 1, duration: 1.6, ease: 'power3.inOut' }, 1.1)
+        .to(state, { rotZ: rz, s: POSES.hero[isMobile() ? 'm' : 'd'].s, duration: 2, ease: 'expo.out' }, 1.0);
+    }
+  } else { document.documentElement.classList.add('no-intro'); }
+} else { document.documentElement.classList.add('no-intro'); }
+})();
+</script>
+</body>
+</html>
